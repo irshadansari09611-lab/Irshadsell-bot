@@ -1,4 +1,17 @@
-import telebot
+from flask import Flask
+import threading
+import os
+
+app = Flask(__name__)
+@app.route('/')
+def home():
+    return "Bot Chal Raha Hai! 🔥"
+
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
+threading.Thread(target=run_web).start()import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 # YAHAN APNA NAYA TOKEN DAALNA - PURANA WALA MAT DAALNA
